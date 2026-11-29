@@ -1,11 +1,18 @@
-# 🛠️ ForgeAI: Autonomous Agent Factory & Meta-Evaluator
+# ForgeAI: Autonomous Agent Factory & Meta-Evaluator
 **OceanAI — Jr. GenAI Engineer Assignment (`The Agent That Builds Agents`)**
+
+[![Live Hosted App](https://img.shields.io/badge/Live_Hosted_Workbench-forgeai--assignment1.streamlit.app-0F4C81?style=for-the-badge&logo=streamlit&logoColor=white)](https://forgeai-assignment1.streamlit.app/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/anweshapat/forgeai)
+[![Pytest Suite](https://img.shields.io/badge/Tests-6%2F6_Passing-166534?style=for-the-badge)](https://github.com/anweshapat/forgeai/blob/main/tests/test_forgeai.py)
+
+- **Live Hosted Application (Streamlit Community Cloud):** **https://forgeai-assignment1.streamlit.app/**
+- **GitHub Repository:** **https://github.com/anweshapat/forgeai**
 
 > *"You are not building a chatbot. You are building the machine that builds the chatbot, tests it like a QA engineer, and ships it with evidence... A factory that claims 100% is suspicious; a factory that explains its 78% is hired."*
 
 ---
 
-## 🌟 Executive Overview
+## Executive Overview
 
 **ForgeAI** is an end-to-end meta-engineering pipeline that takes a **one-paragraph natural language brief** plus a **folder of heterogeneous documents (PDFs, Markdown policies, CSV catalogues)** and autonomously produces a **declarative, tested, and iteratively optimized AI agent**—complete with groundability guardrails, a 22-case document-grounded evaluation suite, bias-defended hybrid judging, surgical failure remediation logs, and an honest engineering quality report.
 
@@ -13,7 +20,7 @@ Every stage is designed around the core challenge of **orchestration under uncer
 
 ---
 
-## 🏗️ System Architecture & Pipeline Flow
+## System Architecture & Pipeline Flow
 
 ```mermaid
 flowchart TD
@@ -35,7 +42,7 @@ flowchart TD
 
 ---
 
-## ✅ Complete Coverage Matrix: Core Requirements (9/9) & Stretch Goals (6/6)
+## Complete Coverage Matrix: Core Requirements (9/9) & Stretch Goals (6/6)
 
 | Requirement / Stretch Goal | Implementation Module | How ForgeAI Verifies & Defends It |
 | :--- | :--- | :--- |
@@ -53,11 +60,11 @@ flowchart TD
 | **Stretch 3: Human Checkpoint** | `forgeai/intake.py`, `forge_cli.py`, `app.py` | Allows the requester to review, edit, and approve `RequirementsContract` (e.g., adding custom `must_refuse_topics`) before agent generation proceeds. |
 | **Stretch 4: Factory vs. Human Baseline** | `forgeai/regression.py`, `data/human_baseline/human_hr_agent.json` | Benchmarks a hand-written HR agent (`59.1%` pass rate) against the ForgeAI factory agent (`81.8%` pass rate) on the 22-case suite (`artifacts/demo1_maritime_hr/human_vs_factory_comparison.md`). |
 | **Stretch 5: Regression Mode** | `forgeai/regression.py`, `data/demo1_maritime_hr_v2/` | Simulates a 2027 HR policy amendment (carryover cap `7 -> 5 days`, deadline `March 31 -> Feb 28`, wellness stipend `$600 -> $850`, gift limit `$75 -> $50`), re-runs the `v1` eval set against the regenerated `v2` agent, and flags the exact broken cases (`artifacts/demo1_maritime_hr/regression_report.md`). |
-| **Stretch 6: Streamlit Web UI** | `app.py` | 4-tab interactive web application: **Live Factory Studio**, **Committed Demo Scorecards & Honest Reports**, **Generic Agent Chat Runner**, and **Stretch Goals Dashboard**. |
+| **Stretch 6: Streamlit Web UI & Hosting** | `app.py` | Live hosted 4-tab Workbench at **https://forgeai-assignment1.streamlit.app/**: **QA Scorecard & Telemetry**, **Agent Runtime Sandbox**, **Pipeline Compiler**, and **Ablations & Regression Diff**. |
 
 ---
 
-## 📊 Summary of Committed Demo Runs
+## Summary of Committed Demo Runs
 
 ### Demo 1: OceanCrest Shore Staff & Fleet HR Policy Assistant (`artifacts/demo1_maritime_hr/`)
 - **Corpus:** 3 HR Policy documents (`01_leave_and_time_off_policy.md`, `02_medical_wellness_and_travel_policy.md`, `03_conduct_and_grievance_procedure.md`).
@@ -80,7 +87,10 @@ flowchart TD
 
 ---
 
-## 🚀 Quickstart & Unattended Review Instructions
+## Quickstart & Unattended Review Instructions
+
+### Live Hosted Web Workbench (Zero-Setup Reviewer Access)
+Open **https://forgeai-assignment1.streamlit.app/** directly in any browser to inspect both committed demo runs, filter the 22-case evaluation matrix, run live queries against the compiled HR and Ship-Spares agents, or compile a new agent.
 
 ### 1. Install Dependencies
 ```bash
