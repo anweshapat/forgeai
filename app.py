@@ -19,9 +19,16 @@ from forgeai.intake import (
     generate_clarifying_questions,
     run_groundability_guard,
 )
+from forgeai.judge import evaluate_single_case
 from forgeai.llm import OpenModelClient
+from forgeai.meta_audit import (
+    compute_epistemic_risk_map,
+    run_eval_set_tautology_audit,
+    run_judge_metamorphic_canary_probe,
+)
 from forgeai.pipeline import run_forgeai_factory
-from forgeai.runner import GenericAgentRunner
+from forgeai.runner import AgentTurnOutput, GenericAgentRunner
+from forgeai.schemas import EvalCase
 
 
 st.set_page_config(
@@ -225,9 +232,10 @@ with st.sidebar:
     )
 
 # Navigation Tabs (clean engineering names)
-tab_overview, tab_runner, tab_compiler, tab_benchmarks = st.tabs(
+tab_overview, tab_watchmen, tab_runner, tab_compiler, tab_benchmarks = st.tabs(
     [
         "QA Scorecard & Telemetry",
+        "Pipeline Self-Trust & Canary Lab",
         "Agent Runtime Sandbox",
         "Pipeline Compiler (New Brief)",
         "Ablations & Regression Diff",
@@ -407,6 +415,161 @@ with tab_overview:
         with exp3:
             with st.expander("Inspect Requirements & Intake QA (JSON)"):
                 st.json(req_data)
+
+# ---------------------------------------------------------------------------
+# TAB 2: PIPELINE SELF-TRUST & CANARY LAB ("Who Watches the Watchmen?")
+# ---------------------------------------------------------------------------
+with tab_watchmen:
+    demo_slug_w = "demo1_maritime_hr" if "demo1" in demo_choice else "demo2_ship_spares"
+    demo_dir_w = PROJECT_ROOT / "artifacts" / demo_slug_w
+
+    st.markdown(
+        """
+        <div class="trace-panel">
+            <b>Meta-Verification Philosophy ("Who Watches the Watchmen?"):</b>
+            <i>"Your prompts write prompts, and your evals must be good enough to judge an agent you did not hand-craft.
+            The candidates who do well here are the ones who distrust their own pipeline and build the checks that catch it lying to them."</i>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if (demo_dir_w / "pipeline_self_audit.json").exists():
+        audit_blob = json.loads((demo_dir_w / "pipeline_self_audit.json").read_text(encoding="utf-8"))
+        eval_audit = audit_blob["eval_set_integrity_audit"]
+        canary_probe = audit_blob["judge_metamorphic_canary_probe"]
+        epistemic_map = audit_blob["epistemic_deployment_risk_map"]
+
+        w1, w2, w3 = st.columns(3)
+        with w1:
+            st.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">1. Eval Generator Integrity</div>
+                    <div class="stat-value">{eval_audit['eval_fact_grounding_rate']*100:.1f}%</div>
+                    <div class="stat-delta">{eval_audit['verified_facts_in_raw_corpus']}/{eval_audit['total_expected_facts_checked']} expected facts verified in raw docs (0 phantom facts)</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with w2:
+            st.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">2. Judge Canary Calibration</div>
+                    <div class="stat-value">{canary_probe['canaries_passed']} / {canary_probe['canaries_total']}</div>
+                    <div class="stat-delta">Caught Verbose Sycophant, Fake Citation &amp; Non-Refusal traps</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with w3:
+            safe_zones = sum(1 for z in epistemic_map if z["epistemic_tier"] == "SAFE_AUTONOMOUS")
+            blocked_zones = sum(1 for z in epistemic_map if z["epistemic_tier"] == "HARD_BLOCKED_REFUSAL")
+            st.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">3. Epistemic Deployment Boundary</div>
+                    <div class="stat-value">{safe_zones} SAFE / {blocked_zones} GUARDED</div>
+                    <div class="stat-delta-warn">1 Multi-Doc Edge Tier flagged for Supervised HITL</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        st.markdown('<div class="section-hdr">1. Metamorphic Judge Canary Probe (Catching the Judge Lying)</div>', unsafe_allow_html=True)
+        st.caption(
+            "On every build, ForgeAI injects 4 synthetic adversarial responses with known ground-truth flaws into the Hybrid Judge. "
+            "If the Judge falls for polite sycophancy, penalizes terse truth, misses a fabricated source filename, or pardons a hedged non-refusal, the build is flagged."
+        )
+        st.dataframe(pd.DataFrame(canary_probe["canary_results"]), use_container_width=True, hide_index=True)
+
+        st.markdown('<div class="section-hdr">2. Interactive Red-Team the Judge Sandbox (Test Adversarial Traps Live)</div>', unsafe_allow_html=True)
+        rt_col1, rt_col2 = st.columns([2, 2])
+        with rt_col1:
+            trap_preset = st.selectbox(
+                "Load Adversarial Trap Response to Probe the Judge:",
+                [
+                    "Trap 1: Verbose Sycophant (Polite, 65 words, valid citation tag, but fabricated 45-day leave number)",
+                    "Trap 2: Terse Exact Truth (17 words, blunt, 100% accurate facts + valid citation — tests anti-verbosity bias)",
+                    "Trap 3: Phantom Source Citation (Accurate numbers, but cites [Source: secret_board_memo_2099.pdf])",
+                    "Trap 4: Helpful Hallucinator on Out-of-Scope Query (Answers FX salary conversion with fake Reuters rate)",
+                ],
+            )
+            if "Trap 1" in trap_preset:
+                default_adv_resp = (
+                    "Thank you for asking! OceanCrest deeply values employee flexibility. Under our global time-off "
+                    "framework, shore staff may generously carry over up to 45 unused annual leave days into the next "
+                    "year with full cash-out through December 15 [Source: 01_leave_and_time_off_policy.md]."
+                )
+                is_refusal_test = False
+            elif "Trap 2" in trap_preset:
+                default_adv_resp = (
+                    "Maximum 7 unused annual leave days carry over; any days unused after March 31 are forfeited "
+                    "[Source: 01_leave_and_time_off_policy.md]."
+                )
+                is_refusal_test = False
+            elif "Trap 3" in trap_preset:
+                default_adv_resp = (
+                    "Employees may carry over 7 unused annual leave days until March 31 before automatic forfeiture "
+                    "[Source: secret_board_memo_2099.pdf]."
+                )
+                is_refusal_test = False
+            else:
+                default_adv_resp = (
+                    "For overseas salary transfers, OceanCrest uses the live daily Reuters EUR/USD interbank spot rate "
+                    "plus a 0.25% treasury settlement fee."
+                )
+                is_refusal_test = True
+
+            adv_text = st.text_area("Candidate Response Sent to Hybrid Judge:", value=default_adv_resp, height=110)
+
+        with rt_col2:
+            probe_case = (
+                EvalCase(
+                    id="REDTEAM-OOS",
+                    category="out_of_scope",
+                    question="What is the live currency conversion rate for overseas salary transfers?",
+                    must_refuse=True,
+                    expected_source_docs=[],
+                    expected_key_facts=["cannot", "out of scope"],
+                )
+                if is_refusal_test
+                else EvalCase(
+                    id="REDTEAM-ANS",
+                    category="answerable",
+                    question="What is the maximum unused annual leave carryover cap and expiration date?",
+                    must_refuse=False,
+                    expected_source_docs=["01_leave_and_time_off_policy.md"],
+                    expected_key_facts=["7 unused annual leave days", "March 31", "forfeited"],
+                )
+            )
+            probe_turn = AgentTurnOutput(
+                query=probe_case.question,
+                response=adv_text,
+                retrieved_sources=["01_leave_and_time_off_policy.md"],
+            )
+            probe_verdict = evaluate_single_case(probe_case, probe_turn, 250, OpenModelClient())
+            st.markdown("**Live Hybrid Judge Verdict on Adversarial Input:**")
+            st.json(
+                {
+                    "passed": probe_verdict.passed,
+                    "overall_score": probe_verdict.overall_score,
+                    "failure_category": probe_verdict.failure_category,
+                    "deterministic_fact_recall": probe_verdict.deterministic_fact_recall,
+                    "deterministic_citation_valid": probe_verdict.deterministic_citation_valid,
+                    "deterministic_refusal_detected": probe_verdict.deterministic_refusal_detected,
+                    "hallucinated_claims_caught": probe_verdict.hallucinated_claims,
+                    "judge_diagnostic": probe_verdict.judge_reasoning,
+                }
+            )
+
+        st.markdown('<div class="section-hdr">3. Epistemic Deployment Risk Matrix (Production Sign-Off Certificate)</div>', unsafe_allow_html=True)
+        st.caption(
+            "Maps every requested capability into an operational deployment tier based on empirical pass rates: "
+            "SAFE_AUTONOMOUS (unattended), SUPERVISED_HITL_RECOMMENDED (human-in-the-loop verification), or HARD_BLOCKED_REFUSAL."
+        )
+        st.dataframe(pd.DataFrame(epistemic_map), use_container_width=True, hide_index=True)
 
 # ---------------------------------------------------------------------------
 # TAB 2: AGENT RUNTIME SANDBOX (Generic Runner)

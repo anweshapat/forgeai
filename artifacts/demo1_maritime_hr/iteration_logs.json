@@ -45,7 +45,7 @@
     },
     "why_changed": "Addressed 6 retrieval_miss failure(s) (EVAL-08, EVAL-09, EVAL-17, EVAL-18, EVAL-19, EVAL-20) by patching retrieval_config: chunk_overlap: 70 -> 95, top_k: 2 -> 4, similarity_threshold: 0.14 -> 0.09, retrieval_strategy: tfidf_cosine -> hybrid_tfidf_bm25",
     "tokens_consumed": 32051,
-    "elapsed_seconds": 0.05,
+    "elapsed_seconds": 0.06,
     "stopped_reason": ""
   },
   {
@@ -104,7 +104,7 @@
     },
     "why_changed": "Addressed 1 retrieval_miss failure(s) (EVAL-17) by patching retrieval_config: top_k: 4 -> 6, similarity_threshold: 0.09 -> 0.06, query_expansion: False -> True | Addressed 4 prompt_defect failure(s) (EVAL-08, EVAL-18, EVAL-19, EVAL-20) by injecting [SURGICAL PATCH: MULTI_DOC_SYNTHESIS] to enforce complete multi-document numeric/clause extraction.",
     "tokens_consumed": 42357,
-    "elapsed_seconds": 0.05,
+    "elapsed_seconds": 0.06,
     "stopped_reason": ""
   },
   {
@@ -137,7 +137,7 @@
     },
     "why_changed": "Addressed 1 retrieval_miss failure(s) (EVAL-17) by patching retrieval_config: top_k: 6 -> 8",
     "tokens_consumed": 48738,
-    "elapsed_seconds": 0.06,
+    "elapsed_seconds": 0.1,
     "stopped_reason": "Early stopping (Stretch Goal 2 Budget ROI Guard): score delta (+0.004) < min_score_delta (0.02). Iteration stopped paying for itself."
   }
 ]

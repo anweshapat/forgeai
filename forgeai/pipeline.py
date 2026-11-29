@@ -28,6 +28,11 @@ from forgeai.intake import (
     synthesize_requirements_contract,
 )
 from forgeai.llm import OpenModelClient
+from forgeai.meta_audit import (
+    compute_epistemic_risk_map,
+    run_eval_set_tautology_audit,
+    run_judge_metamorphic_canary_probe,
+)
 from forgeai.optimizer import run_critic_optimizer_loop, run_prompt_tournament
 from forgeai.reporter import (
     generate_groundability_markdown,
@@ -217,6 +222,22 @@ def run_forgeai_factory(
         iteration_logs=iteration_logs,
     )
     (out_path / "honest_quality_report.md").write_text(honest_report_md, encoding="utf-8")
+
+    # Meta-Audit Stage: "Who Watches the Watchmen?" (Eval Set Tautology Audit + Judge Canary Probe + Epistemic Risk Map)
+    eval_audit = run_eval_set_tautology_audit(eval_cases, doc_index)
+    judge_canary = run_judge_metamorphic_canary_probe(doc_index, llm_client)
+    epistemic_map = compute_epistemic_risk_map(requirements, best_sc)
+    (out_path / "pipeline_self_audit.json").write_text(
+        json.dumps(
+            {
+                "eval_set_integrity_audit": eval_audit,
+                "judge_metamorphic_canary_probe": judge_canary,
+                "epistemic_deployment_risk_map": epistemic_map,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     return FactoryRunArtifacts(
         output_dir=out_path,

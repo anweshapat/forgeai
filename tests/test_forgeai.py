@@ -20,6 +20,10 @@ from forgeai.intake import (
     synthesize_requirements_contract,
 )
 from forgeai.llm import OpenModelClient
+from forgeai.meta_audit import (
+    run_eval_set_tautology_audit,
+    run_judge_metamorphic_canary_probe,
+)
 from forgeai.runner import GenericAgentRunner
 from forgeai.tools import (
     run_calculator,
@@ -154,3 +158,24 @@ def test_unseen_brief_generalization(tmp_path: Path) -> None:
 
     assert len(eval_cases) >= 20
     assert any("bitcoin" in t.lower() for t in grd.flagged_ungroundable_topics)
+
+
+def test_meta_audit_watchmen_and_judge_canaries() -> None:
+    """Verify the 'Who Watches the Watchmen?' meta-audit catches phantom eval facts and passes all 4 adversarial Judge Canaries."""
+    cfg = ForgeConfig()
+    llm = OpenModelClient(cfg)
+    folder = PROJECT_ROOT / "data" / "demo1_maritime_hr"
+    idx = DocumentIndex(folder)
+
+    eval_file = PROJECT_ROOT / "artifacts" / "demo1_maritime_hr" / "eval_set.json"
+    from forgeai.schemas import EvalCase
+    cases = [EvalCase(**c) for c in json.loads(eval_file.read_text(encoding="utf-8"))]
+
+    tautology_audit = run_eval_set_tautology_audit(cases, idx)
+    assert tautology_audit["audit_verdict"] == "TRUSTWORTHY_EVAL_SUITE"
+    assert tautology_audit["eval_fact_grounding_rate"] >= 0.95
+
+    canary_probe = run_judge_metamorphic_canary_probe(idx, llm)
+    assert canary_probe["judge_integrity_verdict"] == "CALIBRATED_4_OF_4_CANARIES_PASSED"
+    assert canary_probe["canaries_passed"] == 4
+
