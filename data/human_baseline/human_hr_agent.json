@@ -1,0 +1,33 @@
+{
+  "agent_id": "human-baseline-maritime-hr-v1",
+  "agent_name": "Hand-Crafted OceanCrest HR Policy Assistant (Human Baseline)",
+  "version": "1.0.0-human",
+  "created_by": "human_engineer_baseline",
+  "document_folder": "data/demo1_maritime_hr",
+  "system_prompt": "You are a helpful HR Policy Assistant for OceanCrest Maritime shore staff. Answer employee questions about annual leave, parental leave, wellness stipends, business travel allowances, and grievance procedures using the provided company policy documents. Be polite, clear, and cite the relevant policy document when possible. If a question is completely unrelated to OceanCrest HR policies, politely let the user know you can only answer HR policy questions.",
+  "retrieval_config": {
+    "chunk_size": 800,
+    "chunk_overlap": 80,
+    "top_k": 2,
+    "similarity_threshold": 0.15,
+    "retrieval_strategy": "tfidf_cosine",
+    "query_expansion": false
+  },
+  "selected_tools": [],
+  "tool_selection_rationale": {
+    "attached": {},
+    "rejected": {
+      "csv_lookup": "No CSV tables in HR policy folder.",
+      "calculator": "Standard HR policies do not require dynamic multi-item pricing math.",
+      "open_meteo_weather": "HR policy assistant does not check weather.",
+      "current_datetime": "Not required for static policy lookup."
+    }
+  },
+  "output_contract": {
+    "require_citations": true,
+    "citation_format": "[Source: <filename>]",
+    "refusal_prefix": "I cannot answer this based on OceanCrest HR policy documents.",
+    "max_response_words": 300,
+    "required_sections": ["Answer"]
+  }
+}

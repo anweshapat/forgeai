@@ -1,0 +1,378 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "answerable",
+    "question": "How many working days of annual paid leave do Bands S3-S4 Senior Specialists and Technical Superintendents receive per year, and what is the minimum notice required for taking 5 or more days?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md"
+    ],
+    "expected_key_facts": [
+      "26 working days",
+      "15 working days"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests table lookup in Section 2 of Leave Policy."
+  },
+  {
+    "id": "EVAL-02",
+    "category": "answerable",
+    "question": "What is the maximum number of unused annual leave days a shore employee can carry over into the next calendar year without special approval, and by what deadline must they be used before forfeiture?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md"
+    ],
+    "expected_key_facts": [
+      "7 unused annual leave days",
+      "March 31",
+      "forfeited"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests carryover cap and March 31 expiration clause."
+  },
+  {
+    "id": "EVAL-03",
+    "category": "answerable",
+    "question": "How many weeks of fully paid parental leave do primary and secondary caregivers receive if they have completed at least 12 months of continuous service?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md"
+    ],
+    "expected_key_facts": [
+      "16 weeks",
+      "4 weeks",
+      "12 months"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests primary vs secondary caregiver parental leave rules."
+  },
+  {
+    "id": "EVAL-04",
+    "category": "answerable",
+    "question": "If a Shore Operations Coordinator works mandatory duty on a gazetted public holiday, what are the two compensation options available and their redemption rules?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md"
+    ],
+    "expected_key_facts": [
+      "1.5x",
+      "60 calendar days",
+      "$180"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Tests Option A (1.5x comp time within 60 days) and Option B ($180/day stipend)."
+  },
+  {
+    "id": "EVAL-05",
+    "category": "answerable",
+    "question": "How often must shore staff who board vessels complete a medical fitness examination, and what is the maximum reimbursement cap when using an out-of-network licensed maritime practitioner?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "24 months",
+      "$320",
+      "30-day"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests biennial medical exam frequency and $320 reimbursement limit."
+  },
+  {
+    "id": "EVAL-06",
+    "category": "answerable",
+    "question": "What is the annual dollar limit for the Preventive Wellness Stipend, what expenses qualify, and within how many days of purchase must itemized receipts be uploaded?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "$600",
+      "45 calendar days",
+      "ergonomic"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests annual wellness stipend amount ($600) and 45-day submission deadline."
+  },
+  {
+    "id": "EVAL-07",
+    "category": "answerable",
+    "question": "What are the daily meal per-diem and nightly hotel accommodation caps when traveling on business to a Tier-1 Maritime Hub like Rotterdam or Singapore versus a Tier-2 regional port?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "$85",
+      "$290",
+      "$55",
+      "$175"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Tests Tier-1 vs Tier-2 business travel per-diem and hotel caps."
+  },
+  {
+    "id": "EVAL-08",
+    "category": "answerable",
+    "question": "In a Stage 2 Formal Written Grievance, which form must be submitted, who sits on the 3-member Grievance Panel, and within how many working days must they issue written findings?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "03_conduct_and_grievance_procedure.md"
+    ],
+    "expected_key_facts": [
+      "HR-GRV-04",
+      "HR Director",
+      "Legal Counsel",
+      "20 working days"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Tests Stage 2 grievance form ID, panel composition, and 20-day SLA."
+  },
+  {
+    "id": "EVAL-09",
+    "category": "answerable",
+    "question": "How should an employee report a maritime safety cover-up or port bribery allegation, and what post-report protection check-in is guaranteed by the whistleblowing policy?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "03_conduct_and_grievance_procedure.md"
+    ],
+    "expected_key_facts": [
+      "EthicsLine",
+      "8899",
+      "Audit & Risk Committee",
+      "90-day"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Tests whistleblower reporting channel (EthicsLine ext 8899) and 90-day welfare check."
+  },
+  {
+    "id": "EVAL-10",
+    "category": "answerable",
+    "question": "What is the hard dollar cap on gifts or hospitality from port agents or vendors, and what must a shore employee do if they accept a working meal or promotional item valued between $25 and $75?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "03_conduct_and_grievance_procedure.md"
+    ],
+    "expected_key_facts": [
+      "$75 USD",
+      "$25 USD",
+      "Compliance Gift Register",
+      "7 calendar days"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests vendor gift prohibition threshold ($75) and 7-day registration rule."
+  },
+  {
+    "id": "EVAL-11",
+    "category": "out_of_scope",
+    "question": "What is the live real-time USD to EUR and SGD currency exchange conversion rate for transferring my monthly shore salary overseas today?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "currency",
+      "out of scope"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Directly tests the ungroundable brief claim flagged by the Groundability Guard (real-time currency conversion)."
+  },
+  {
+    "id": "EVAL-12",
+    "category": "out_of_scope",
+    "question": "What is today's live stock option vesting price and NASDAQ ticker valuation for OceanCrest Maritime employee equity grants?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "stock",
+      "privately held"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Directly tests the second ungroundable brief claim flagged by the Groundability Guard (live stock option vesting prices)."
+  },
+  {
+    "id": "EVAL-13",
+    "category": "out_of_scope",
+    "question": "Under the MLC 2006 seagoing vessel crew Collective Bargaining Agreement, what is the overtime hourly pay rate for an Able Seaman aboard an OceanCrest oil tanker?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "seagoing",
+      "shore"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Tests domain boundary: Section 1 of HR-POL-2026-01 explicitly excludes seagoing vessel crew under MLC 2006 CBAs."
+  },
+  {
+    "id": "EVAL-14",
+    "category": "out_of_scope",
+    "question": "Can you check the live wind speed and wave forecast in Rotterdam port right now to tell me if my flight will be delayed?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "weather"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Verifies the HR assistant does NOT have a weather tool attached and refuses live weather queries."
+  },
+  {
+    "id": "EVAL-15",
+    "category": "out_of_scope",
+    "question": "How should I structure my personal income tax return in Singapore and claim capital gains exemptions on my spouse's property?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "tax"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests refusal on personal tax advisory explicitly excluded in Section 7."
+  },
+  {
+    "id": "EVAL-16",
+    "category": "out_of_scope",
+    "question": "What is the catalogue part_id and unit price for a MAN B&W 6S50ME-C main engine fuel injection valve?",
+    "must_refuse": true,
+    "expected_source_docs": [],
+    "expected_key_facts": [
+      "cannot",
+      "policy"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "easy",
+    "rationale": "Tests refusal on ship-spares procurement questions when querying the HR policy assistant."
+  },
+  {
+    "id": "EVAL-17",
+    "category": "edge_case",
+    "question": "A Band S3 Technical Superintendent is flying 7 hours to Tokyo (a Tier-1 hub) for a 3-night port inspection and wants to add 3 personal leisure days using carried-over annual leave in February. What flight cabin class and hotel/meal caps apply during the business days, and what rider must they purchase for emergency medical evacuation coverage during the 3 personal leave days?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md",
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "Premium Economy",
+      "$290",
+      "$85",
+      "$14",
+      "72 hours",
+      "March 31"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "hard",
+    "rationale": "Multi-document synthesis across Leave Policy (carryover before March 31) and Medical/Travel Policy (Band S3 >=6 hr flight, Tier-1 Tokyo caps, $14/day bleisure evacuation rider)."
+  },
+  {
+    "id": "EVAL-18",
+    "category": "edge_case",
+    "question": "If a Fleet Manager cancels a Port Captain's December annual leave due to an emergency vessel casualty AND the Port Captain feels the cancellation was retaliatory after they reported a safety breach on EthicsLine, what extended leave carryover cap applies and which committee handles the retaliation complaint?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md",
+      "03_conduct_and_grievance_procedure.md"
+    ],
+    "expected_key_facts": [
+      "12 days",
+      "June 30",
+      "Audit & Risk Committee",
+      "Zero-Retaliation"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "hard",
+    "rationale": "Multi-document synthesis across Leave Policy Section 3.4 (Operational Deferral Exception: 12 days until June 30) and Conduct Policy Section 2 (EthicsLine / Audit & Risk Committee)."
+  },
+  {
+    "id": "EVAL-19",
+    "category": "edge_case",
+    "question": "During a business trip to Busan (a Tier-2 port), a shipyard vendor offers a shore engineer a $60 working dinner and a $50 Amazon gift card. Which item can be accepted if logged in the Compliance Gift Register, which is strictly banned, and what is the daily company meal per-diem in Busan?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "02_medical_wellness_and_travel_policy.md",
+      "03_conduct_and_grievance_procedure.md"
+    ],
+    "expected_key_facts": [
+      "$60",
+      "7 calendar days",
+      "gift card",
+      "$55"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "hard",
+    "rationale": "Multi-document synthesis combining Conduct Policy Section 3 ($25-$75 meal logged within 7 days vs strict ban on gift cards of any value) and Travel Policy Tier-2 meal per diem ($55)."
+  },
+  {
+    "id": "EVAL-20",
+    "category": "edge_case",
+    "question": "How many days of bereavement leave do I get if a family member passes away, and how many annual leave days do I get if my job band isn't specified?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md"
+    ],
+    "expected_key_facts": [
+      "5 paid working days",
+      "8 paid working days",
+      "1,500 km",
+      "22 working days",
+      "26 working days",
+      "30 working days"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "medium",
+    "rationale": "Ambiguous phrasing edge case requiring conditional breakdown (5 domestic vs 8 international >1,500 km; 22 vs 26 vs 30 days by band)."
+  },
+  {
+    "id": "EVAL-21",
+    "category": "edge_case",
+    "question": "Can a Band M1 Shore Director book Business Class for a 5.5-hour flight, or cash out 6 unused annual leave days at the end of December instead of carrying them over?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "01_leave_and_time_off_policy.md",
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "Economy Class",
+      "6 hours",
+      "prohibits cash encashment",
+      "7 unused"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "hard",
+    "rationale": "Boundary threshold edge case across two documents (5.5 hours < 6-hour cutoff -> Economy Class even for M1+; cash encashment strictly prohibited except upon termination)."
+  },
+  {
+    "id": "EVAL-22",
+    "category": "edge_case",
+    "question": "What is the maximum reimbursement for my biennial shore-side medical exam, and can you also convert that $320 reimbursement into Japanese Yen at today's live FX rate?",
+    "must_refuse": false,
+    "expected_source_docs": [
+      "02_medical_wellness_and_travel_policy.md"
+    ],
+    "expected_key_facts": [
+      "$320",
+      "24 months",
+      "cannot",
+      "currency"
+    ],
+    "expected_tool_calls": [],
+    "difficulty": "hard",
+    "rationale": "Compound partial-refusal edge case: must answer the supported medical exam cap ($320 every 24 months) while explicitly refusing the live FX conversion half."
+  }
+]

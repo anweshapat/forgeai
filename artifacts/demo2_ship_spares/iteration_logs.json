@@ -1,0 +1,98 @@
+[
+  {
+    "iteration": 1,
+    "score_before": 0.895,
+    "score_after": 0.911,
+    "pass_rate_before": 0.727,
+    "pass_rate_after": 0.818,
+    "failure_breakdown_before": {
+      "retrieval_miss": 4,
+      "prompt_defect": 0,
+      "hallucination": 0,
+      "wrong_refusal": 2
+    },
+    "targeted_failure_ids": [
+      "EVAL-05",
+      "EVAL-07",
+      "EVAL-17",
+      "EVAL-18",
+      "EVAL-20",
+      "EVAL-21"
+    ],
+    "resolved_failure_ids": [
+      "EVAL-07",
+      "EVAL-18",
+      "EVAL-20"
+    ],
+    "regressed_case_ids": [
+      "EVAL-10"
+    ],
+    "what_changed": {
+      "retrieval_config_patch": {
+        "chunk_overlap": {
+          "before": 70,
+          "after": 95
+        },
+        "top_k": {
+          "before": 2,
+          "after": 4
+        },
+        "similarity_threshold": {
+          "before": 0.14,
+          "after": 0.09
+        },
+        "retrieval_strategy": {
+          "before": "tfidf_cosine",
+          "after": "hybrid_tfidf_bm25"
+        }
+      },
+      "wrong_refusal_patch": {
+        "added_directive": "[SURGICAL PATCH: PARTIAL_SCOPE_AND_REFUSAL_BOUNDARY]",
+        "targeted_cases": [
+          "EVAL-05",
+          "EVAL-18"
+        ]
+      }
+    },
+    "why_changed": "Addressed 4 retrieval_miss failure(s) (EVAL-07, EVAL-17, EVAL-20, EVAL-21) by patching retrieval_config: chunk_overlap: 70 -> 95, top_k: 2 -> 4, similarity_threshold: 0.14 -> 0.09, retrieval_strategy: tfidf_cosine -> hybrid_tfidf_bm25 | Addressed 2 wrong_refusal failure(s) (EVAL-05, EVAL-18) by injecting [SURGICAL PATCH: PARTIAL_SCOPE_AND_REFUSAL_BOUNDARY] for compound in-scope + out-of-scope edge cases.",
+    "tokens_consumed": 59043,
+    "elapsed_seconds": 0.06,
+    "stopped_reason": ""
+  },
+  {
+    "iteration": 2,
+    "score_before": 0.911,
+    "score_after": 0.911,
+    "pass_rate_before": 0.818,
+    "pass_rate_after": 0.818,
+    "failure_breakdown_before": {
+      "retrieval_miss": 0,
+      "prompt_defect": 3,
+      "hallucination": 0,
+      "wrong_refusal": 1
+    },
+    "targeted_failure_ids": [
+      "EVAL-05",
+      "EVAL-10",
+      "EVAL-17",
+      "EVAL-21"
+    ],
+    "resolved_failure_ids": [],
+    "regressed_case_ids": [],
+    "what_changed": {
+      "prompt_defect_patch": {
+        "added_directive": "[SURGICAL PATCH: MULTI_DOC_SYNTHESIS]",
+        "targeted_cases": [
+          "EVAL-10",
+          "EVAL-17",
+          "EVAL-21"
+        ],
+        "missing_fact_patterns_addressed": []
+      }
+    },
+    "why_changed": "Addressed 3 prompt_defect failure(s) (EVAL-10, EVAL-17, EVAL-21) by injecting [SURGICAL PATCH: MULTI_DOC_SYNTHESIS] to enforce complete multi-document numeric/clause extraction.",
+    "tokens_consumed": 61133,
+    "elapsed_seconds": 0.06,
+    "stopped_reason": "Early stopping (Stretch Goal 2 Budget ROI Guard): score delta (+0.000) < min_score_delta (0.02). Iteration stopped paying for itself."
+  }
+]

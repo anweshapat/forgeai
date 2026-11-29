@@ -1,0 +1,13 @@
+# ForgeAI Dependencies
+pydantic>=2.0.0
+httpx>=0.27.0
+python-dotenv>=1.0.0
+PyYAML>=6.0.0
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.0.0
+pypdf>=4.0.0
+reportlab>=4.0.0
+rich>=13.0.0
+streamlit>=1.35.0
+pytest>=8.0.0

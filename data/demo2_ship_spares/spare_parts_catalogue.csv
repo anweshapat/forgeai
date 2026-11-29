@@ -1,0 +1,21 @@
+part_id,part_name,equipment_system,oem_maker,supplier_id,unit_price_usd,min_order_qty,stock_on_hand,lead_time_days,weight_kg,hazmat_class,criticality_tier
+SP-ME-101,Fuel Injection Valve Complete,Main Engine MAN 6S50ME-C,MAN Energy Solutions,SUP-NORDIC,1850.00,2,6,5,14.5,NONE,CRITICAL_SOLAS
+SP-ME-102,Cylinder Liner Cast Iron Chrome,Main Engine MAN 6S50ME-C,MAN Energy Solutions,SUP-NORDIC,14200.00,1,2,14,980.0,NONE,CRITICAL_SOLAS
+SP-ME-103,Exhaust Valve Spindle Nimonic,Main Engine MAN 6S50ME-C,MAN Energy Solutions,SUP-NORDIC,4600.00,1,3,7,68.0,NONE,CRITICAL_SOLAS
+SP-ME-104,Turbocharger Bearing Cartridge TCA66,Main Engine MAN 6S50ME-C,MAN Energy Solutions,SUP-NORDIC,3400.00,1,4,6,22.0,NONE,CRITICAL_SOLAS
+SP-ME-105,High Pressure Fuel Pipe Double-Walled,Main Engine MAN 6S50ME-C,MAN Energy Solutions,SUP-NORDIC,920.00,4,12,4,6.5,NONE,CRITICAL_SOLAS
+SP-AE-201,Aux Generator Piston Assembly 180mm,Aux Engine Yanmar 6EY18ALW,Yanmar Power Tech,SUP-KOBE,1250.00,2,8,6,19.0,NONE,ESSENTIAL
+SP-AE-202,Aux Generator Cylinder Head Complete,Aux Engine Yanmar 6EY18ALW,Yanmar Power Tech,SUP-KOBE,3800.00,1,3,10,85.0,NONE,CRITICAL_SOLAS
+SP-AE-203,AVR Automatic Voltage Regulator Module,Aux Engine Yanmar 6EY18ALW,Yanmar Power Tech,SUP-KOBE,1650.00,1,5,4,3.2,NONE,CRITICAL_SOLAS
+SP-AE-204,Charge Air Cooler Tube Bundle,Aux Engine Yanmar 6EY18ALW,Yanmar Power Tech,SUP-KOBE,2900.00,1,2,9,110.0,NONE,ESSENTIAL
+SP-PU-301,Lube Oil Purifier Bowl Spindle Kit,Purifier Alfa Laval S-845,Alfa Laval Marine,SUP-NORDIC,2400.00,1,4,5,28.0,NONE,ESSENTIAL
+SP-PU-302,Purifier Seal & Viton O-Ring Overhaul Kit,Purifier Alfa Laval S-845,Alfa Laval Marine,SUP-HANSA,480.00,2,15,3,1.8,NONE,ROUTINE
+SP-DK-401,Hydraulic Luffing Cylinder Seal Pack,Deck Crane MacGregor 36T,MacGregor Marine,SUP-HANSA,750.00,2,10,4,4.0,NONE,ESSENTIAL
+SP-DK-402,High-Pressure Hydraulic Hose Assembly 350Bar,Deck Crane MacGregor 36T,MacGregor Marine,SUP-HANSA,620.00,4,16,3,9.5,NONE,ESSENTIAL
+SP-DK-403,Synthetic Hydraulic Fluid ISO VG-46 (200L Drum),Deck Crane MacGregor 36T,Shell Marine,SUP-HANSA,890.00,2,12,5,185.0,CLASS_3_FLAMMABLE,ROUTINE
+SP-CH-501,Acid Descaling Chemical Concentrate (25L Carboy),Boiler & Cooling Maintenance,Wilhelmsen Chemicals,SUP-HANSA,310.00,4,20,4,29.0,CLASS_8_CORROSIVE,ROUTINE
+SP-EL-601,EPIRB Emergency Lithium Battery Pack 406MHz,Bridge GMDSS Safety System,Jotron Maritime,SUP-KOBE,980.00,1,4,5,2.4,CLASS_9_LITHIUM,CRITICAL_SOLAS
+SP-EL-602,Main Switchboard ACB Trip Unit Relay,Electrical Power Distribution,Terasaki Electric,SUP-KOBE,1420.00,1,3,6,3.8,NONE,CRITICAL_SOLAS
+SP-ST-701,Steering Gear Rotary Vane Actuator Seal Set,Electro-Hydraulic Steering Gear,Rolls-Royce Marine,SUP-NORDIC,2150.00,1,3,5,7.5,NONE,CRITICAL_SOLAS
+SP-FW-801,Freshwater Generator Titanium Plate Pack,Evaporator Alfa Laval JWP-26,Alfa Laval Marine,SUP-NORDIC,5400.00,1,2,12,74.0,NONE,ESSENTIAL
+SP-BW-901,BWTS UV Lamp & Quartz Sleeve Replacement Kit,Ballast Water Treatment System,Optimarin AS,SUP-HANSA,1580.00,2,6,6,8.0,NONE,CRITICAL_SOLAS
