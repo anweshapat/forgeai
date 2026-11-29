@@ -75,7 +75,10 @@ def run_forgeai_factory(
     """Execute the complete ForgeAI pipeline on any brief and document folder and persist all artifacts."""
     cfg = config or ForgeConfig()
     llm_client = OpenModelClient(cfg)
-    out_path = Path(output_dir)
+    raw_out = Path(str(output_dir).replace("\\", "/"))
+    if not raw_out.is_absolute():
+        raw_out = cfg.artifacts_dir.parent / raw_out
+    out_path = raw_out
     out_path.mkdir(parents=True, exist_ok=True)
 
     def _notify(msg: str) -> None:

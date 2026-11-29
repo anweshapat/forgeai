@@ -48,9 +48,15 @@ class GenericAgentRunner:
     ):
         self.agent_def = agent_def
         self.llm_client = llm_client or OpenModelClient()
-        folder = Path(agent_def.document_folder)
-        if not folder.is_absolute():
-            folder = PROJECT_ROOT / folder
+        raw_folder = agent_def.document_folder.replace("\\", "/")
+        folder = Path(raw_folder)
+        if not folder.exists():
+            # Resolve relative to PROJECT_ROOT or extract trailing 'data/<subfolder>' for cross-OS portability (Windows <-> Linux)
+            if "data/" in raw_folder:
+                rel_tail = "data/" + raw_folder.split("data/", 1)[1]
+                folder = PROJECT_ROOT / rel_tail
+            else:
+                folder = PROJECT_ROOT / raw_folder
         if doc_index is not None:
             self.doc_index = doc_index
             self.doc_index.rebuild_chunks(agent_def.retrieval_config)

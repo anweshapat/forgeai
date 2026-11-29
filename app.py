@@ -94,17 +94,17 @@ with tab_studio:
         )
 
     if "Demo 1" in preset:
-        default_folder = str(PROJECT_ROOT / "data" / "demo1_maritime_hr")
-        default_brief = (Path(default_folder) / "brief.txt").read_text(encoding="utf-8").strip()
-        default_out = str(PROJECT_ROOT / "artifacts" / "demo1_maritime_hr")
+        default_folder = "data/demo1_maritime_hr"
+        default_brief = (PROJECT_ROOT / default_folder / "brief.txt").read_text(encoding="utf-8").strip()
+        default_out = "artifacts/demo1_maritime_hr"
     elif "Demo 2" in preset:
-        default_folder = str(PROJECT_ROOT / "data" / "demo2_ship_spares")
-        default_brief = (Path(default_folder) / "brief.txt").read_text(encoding="utf-8").strip()
-        default_out = str(PROJECT_ROOT / "artifacts" / "demo2_ship_spares")
+        default_folder = "data/demo2_ship_spares"
+        default_brief = (PROJECT_ROOT / default_folder / "brief.txt").read_text(encoding="utf-8").strip()
+        default_out = "artifacts/demo2_ship_spares"
     else:
-        default_folder = str(PROJECT_ROOT / "data" / "demo1_maritime_hr")
+        default_folder = "data/demo1_maritime_hr"
         default_brief = "I need an assistant that answers questions strictly from the provided document folder."
-        default_out = str(PROJECT_ROOT / "artifacts" / "custom_unseen_run")
+        default_out = "artifacts/custom_unseen_run"
 
     brief_text = st.text_area("One-Paragraph Requester Brief:", value=default_brief, height=110)
     c1, c2 = st.columns(2)

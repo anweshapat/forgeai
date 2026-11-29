@@ -1,11 +1,11 @@
 # ForgeAI Honest Quality & QA Report — OceanCrest Ship-Spares Procurement & Compliance Assistant
 
 - **Agent ID:** `oceancrest-ship-spares-procurement-compliance-assistant-v1` (`1.0.0-final-iter2`)
-- **Document Corpus:** `C:\Users\anwes\.gemini\antigravity\scratch\forgeai\data\demo2_ship_spares`
+- **Document Corpus:** `data/demo2_ship_spares`
 - **Attached Tools:** `csv_lookup, calculator, open_meteo_weather`
 - **Initial Pass Rate (Iter 0):** `72.7%` (16/22 cases) | Mean Score: `0.895`
 - **Final Pass Rate (Iter 1):** `81.8%` (18/22 cases) | Mean Score: `0.911`
-- **Cumulative Token & Latency Budget Used:** `196,183 tokens` | `6.24s`
+- **Cumulative Token & Latency Budget Used:** `196,137 tokens` | `6.24s`
 
 ---
 
@@ -57,7 +57,7 @@ Before launching the Critic-Optimizer loop, ForgeAI proposed 3 candidate system 
 - **Resolved Failure IDs:** `EVAL-07, EVAL-18, EVAL-20`
 - **Regressed Case IDs:** `EVAL-10`
 - **Why Changed:** Addressed 4 retrieval_miss failure(s) (EVAL-07, EVAL-17, EVAL-20, EVAL-21) by patching retrieval_config: chunk_overlap: 70 -> 95, top_k: 2 -> 4, similarity_threshold: 0.14 -> 0.09, retrieval_strategy: tfidf_cosine -> hybrid_tfidf_bm25 | Addressed 2 wrong_refusal failure(s) (EVAL-05, EVAL-18) by injecting [SURGICAL PATCH: PARTIAL_SCOPE_AND_REFUSAL_BOUNDARY] for compound in-scope + out-of-scope edge cases.
-- **Tokens & Latency Consumed:** `59,043 tokens` in `0.06s`
+- **Tokens & Latency Consumed:** `59,043 tokens` in `0.10s`
 
 ### Iteration 2 Surgical Patch
 - **Score Before -> After:** `0.911` -> `0.911` (Pass Rate: `81.8%` -> `81.8%`)
@@ -65,7 +65,7 @@ Before launching the Critic-Optimizer loop, ForgeAI proposed 3 candidate system 
 - **Resolved Failure IDs:** `None`
 - **Regressed Case IDs:** `None (Zero regressions)`
 - **Why Changed:** Addressed 3 prompt_defect failure(s) (EVAL-10, EVAL-17, EVAL-21) by injecting [SURGICAL PATCH: MULTI_DOC_SYNTHESIS] to enforce complete multi-document numeric/clause extraction.
-- **Tokens & Latency Consumed:** `61,133 tokens` in `0.06s`
+- **Tokens & Latency Consumed:** `61,133 tokens` in `0.09s`
 - **Stopping Trigger:** `Early stopping (Stretch Goal 2 Budget ROI Guard): score delta (+0.000) < min_score_delta (0.02). Iteration stopped paying for itself.`
 
 ---

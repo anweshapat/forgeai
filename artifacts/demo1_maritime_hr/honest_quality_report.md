@@ -1,11 +1,11 @@
 # ForgeAI Honest Quality & QA Report — OceanCrest Shore Staff HR Policy Assistant
 
 - **Agent ID:** `oceancrest-shore-staff-hr-policy-assistant-v1` (`1.0.0-final-iter3`)
-- **Document Corpus:** `C:\Users\anwes\.gemini\antigravity\scratch\forgeai\data\demo1_maritime_hr`
+- **Document Corpus:** `data/demo1_maritime_hr`
 - **Attached Tools:** `NONE (Zero extraneous tools attached)`
 - **Initial Pass Rate (Iter 0):** `72.7%` (16/22 cases) | Mean Score: `0.913`
 - **Final Pass Rate (Iter 3):** `81.8%` (18/22 cases) | Mean Score: `0.937`
-- **Cumulative Token & Latency Budget Used:** `200,437 tokens` | `9.76s`
+- **Cumulative Token & Latency Budget Used:** `200,390 tokens` | `9.76s`
 
 ---
 
@@ -64,7 +64,7 @@ Before launching the Critic-Optimizer loop, ForgeAI proposed 3 candidate system 
 - **Resolved Failure IDs:** `EVAL-09`
 - **Regressed Case IDs:** `None (Zero regressions)`
 - **Why Changed:** Addressed 6 retrieval_miss failure(s) (EVAL-08, EVAL-09, EVAL-17, EVAL-18, EVAL-19, EVAL-20) by patching retrieval_config: chunk_overlap: 70 -> 95, top_k: 2 -> 4, similarity_threshold: 0.14 -> 0.09, retrieval_strategy: tfidf_cosine -> hybrid_tfidf_bm25
-- **Tokens & Latency Consumed:** `32,051 tokens` in `0.03s`
+- **Tokens & Latency Consumed:** `32,051 tokens` in `0.05s`
 
 ### Iteration 2 Surgical Patch
 - **Score Before -> After:** `0.932` -> `0.933` (Pass Rate: `77.3%` -> `81.8%`)
@@ -72,7 +72,7 @@ Before launching the Critic-Optimizer loop, ForgeAI proposed 3 candidate system 
 - **Resolved Failure IDs:** `EVAL-20`
 - **Regressed Case IDs:** `None (Zero regressions)`
 - **Why Changed:** Addressed 1 retrieval_miss failure(s) (EVAL-17) by patching retrieval_config: top_k: 4 -> 6, similarity_threshold: 0.09 -> 0.06, query_expansion: False -> True | Addressed 4 prompt_defect failure(s) (EVAL-08, EVAL-18, EVAL-19, EVAL-20) by injecting [SURGICAL PATCH: MULTI_DOC_SYNTHESIS] to enforce complete multi-document numeric/clause extraction.
-- **Tokens & Latency Consumed:** `42,357 tokens` in `0.03s`
+- **Tokens & Latency Consumed:** `42,357 tokens` in `0.05s`
 
 ### Iteration 3 Surgical Patch
 - **Score Before -> After:** `0.933` -> `0.937` (Pass Rate: `81.8%` -> `81.8%`)
@@ -80,7 +80,7 @@ Before launching the Critic-Optimizer loop, ForgeAI proposed 3 candidate system 
 - **Resolved Failure IDs:** `None`
 - **Regressed Case IDs:** `None (Zero regressions)`
 - **Why Changed:** Addressed 1 retrieval_miss failure(s) (EVAL-17) by patching retrieval_config: top_k: 6 -> 8
-- **Tokens & Latency Consumed:** `48,738 tokens` in `0.03s`
+- **Tokens & Latency Consumed:** `48,738 tokens` in `0.06s`
 - **Stopping Trigger:** `Early stopping (Stretch Goal 2 Budget ROI Guard): score delta (+0.004) < min_score_delta (0.02). Iteration stopped paying for itself.`
 
 ---

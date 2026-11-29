@@ -94,7 +94,11 @@ def run_regression_mode(
 ) -> Tuple[IterationScorecard, str]:
     """Stretch Goal 5: Re-run the old v1 eval set against the agent reloaded over modified v2 documents and report what broke."""
     v2_agent = copy.deepcopy(v1_agent)
-    v2_agent.document_folder = str(v2_document_folder)
+    try:
+        v2_rel = Path(v2_document_folder).resolve().relative_to(Path(__file__).resolve().parent.parent).as_posix()
+    except Exception:
+        v2_rel = str(v2_document_folder)
+    v2_agent.document_folder = v2_rel
     v2_agent.version = "2.0.0-regression-v2-docs"
 
     v2_index = DocumentIndex(v2_document_folder, config=v2_agent.retrieval_config)

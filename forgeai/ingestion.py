@@ -13,6 +13,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from forgeai.config import PROJECT_ROOT
 from forgeai.schemas import DocumentSummary, FolderProfile, RetrievalConfig
 
 
@@ -79,7 +80,10 @@ class DocumentIndex:
     """Indexes a folder of PDFs, Markdown, TXT, and CSV files and supports hybrid retrieval."""
 
     def __init__(self, folder_path: str | Path, config: Optional[RetrievalConfig] = None):
-        self.folder_path = Path(folder_path)
+        raw_p = Path(str(folder_path).replace("\\", "/"))
+        if not raw_p.exists() and not raw_p.is_absolute():
+            raw_p = PROJECT_ROOT / raw_p
+        self.folder_path = raw_p
         self.config = config or RetrievalConfig()
         self.raw_documents: Dict[str, str] = {}
         self.file_types: Dict[str, str] = {}
@@ -412,8 +416,13 @@ class DocumentIndex:
                     )
                 )
 
+        try:
+            rel_path = self.folder_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+        except Exception:
+            rel_path = self.folder_path.as_posix()
+
         return FolderProfile(
-            folder_path=str(self.folder_path),
+            folder_path=rel_path,
             total_files=len(doc_summaries),
             total_chunks=len(self.chunks),
             has_csv=has_csv,

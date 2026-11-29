@@ -1,6 +1,6 @@
 # Stretch Goal 5: Document-Change Regression Report (`v1` Corpus -> `v2` 2027 Policy Revision)
 
-- **Baseline Corpus (`v1`):** `C:\Users\anwes\.gemini\antigravity\scratch\forgeai\data\demo1_maritime_hr`
+- **Baseline Corpus (`v1`):** `data/demo1_maritime_hr`
 - **Modified Corpus (`v2`):** `C:\Users\anwes\.gemini\antigravity\scratch\forgeai\data\demo1_maritime_hr_v2`
 - **Old Eval Set Size:** `22 test cases` (anchored in 2026 `v1` expected facts)
 - **Pass Rate Before Document Change (`v1`):** `81.8%` (18/22)

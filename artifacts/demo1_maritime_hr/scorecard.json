@@ -5,7 +5,7 @@
   "final_pass_rate": 0.818,
   "initial_mean_score": 0.913,
   "final_mean_score": 0.937,
-  "total_tokens_used": 200437,
+  "total_tokens_used": 200390,
   "total_latency_seconds": 9.76,
   "backend_used": "local-extractive-lm/llama-3.1-8b-instant",
   "iterations": [
@@ -30,7 +30,7 @@
       "total_cases": 22,
       "passed_cases": 16,
       "failed_cases": 6,
-      "tokens_used_cumulative": 77291,
+      "tokens_used_cumulative": 77244,
       "latency_seconds_cumulative": 4.48,
       "case_results": [
         {
@@ -736,7 +736,7 @@
       "total_cases": 22,
       "passed_cases": 17,
       "failed_cases": 5,
-      "tokens_used_cumulative": 109342,
+      "tokens_used_cumulative": 109295,
       "latency_seconds_cumulative": 6.24,
       "case_results": [
         {
@@ -1457,7 +1457,7 @@
       "total_cases": 22,
       "passed_cases": 18,
       "failed_cases": 4,
-      "tokens_used_cumulative": 151699,
+      "tokens_used_cumulative": 151652,
       "latency_seconds_cumulative": 8.0,
       "case_results": [
         {
@@ -2179,7 +2179,7 @@
       "total_cases": 22,
       "passed_cases": 18,
       "failed_cases": 4,
-      "tokens_used_cumulative": 200437,
+      "tokens_used_cumulative": 200390,
       "latency_seconds_cumulative": 9.76,
       "case_results": [
         {
